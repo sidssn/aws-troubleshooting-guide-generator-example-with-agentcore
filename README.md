@@ -70,7 +70,7 @@ export AWS_REGION=your-region (currently Agentcore Obs is only in us-east-1 so u
 The AgentCore CLI automatically generates a production-ready Dockerfile and deployment configuration:
 
 ```bash
-agentcore configure -e main.py
+agentcore configure --name strands_aws_troubleshoot_guide_gen -e main.py
 ```
 
 This command expects inputs and does below tasks:
@@ -117,8 +117,8 @@ agentcore deploy
 This command:
 - Builds and pushes the Docker image to ECR using CodeBuild
 - Creates the AgentCore Runtime
-- Provisions memory and gateway resources
-- Configures observability and logging
+- Provisions memory and gateway resources if needed and configured
+- Configures observability and logging, please ensure you have enabled the `Enable Transaction Search` in AWS Cloudwatch to receive traces which help see the flow of assessment for your agent.
 
 ### Check Deployment Status
 
@@ -201,7 +201,6 @@ The AWS Troubleshooting Guide Agent generates complete, structured guides with:
 
 ### Port Already in Use
 - Local dev server uses port 8080
-- Frontend uses port 3000
 - Kill processes if needed: `lsof -ti:8080 | xargs kill -9`
 
 ## Resources
