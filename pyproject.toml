@@ -1,0 +1,21 @@
+[tool.poetry]
+name = "strands-troubleshoot-guide"
+version = "0.1.0"
+description = ""
+authors = ["sidnhs <siddharth.nair1@nhs.net>"]
+readme = "README.md"
+
+[tool.poetry.dependencies]
+python = "^3.13"
+click = "^8.1.7"
+strands-agents = "^1.20.0"
+strands-agents-tools = ">=0.2.18"
+boto3 = "^1.39.0"
+bedrock-agentcore = "^1.1.1"
+strands-amazon-nova = "^1.0.2"
+bedrock-agentcore-starter-toolkit = "^0.2.5"
+
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
